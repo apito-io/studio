@@ -23,10 +23,10 @@ Data is stored in `~/.apito/db` and mounted at `/data` in the container.
 
 Pin a Studio image with `studio_version` in `~/.apito/config.yml`. `pins.json` lists the engine and console refs baked into a release.
 
-Supported databases are SQLite, PostgreSQL, MySQL, MariaDB, and MongoDB. DynamoDB, Oracle, and Cassandra are coming soon.
+Supported databases are SQLite, PostgreSQL, MySQL, MariaDB, and MongoDB.
 
-- https://apito.io
-- https://apito.io/docs
+- https://apito.io/?utm_source=github&utm_medium=referral&utm_campaign=oss-launch&utm_content=readme-website
+- https://apito.io/docs/?utm_source=github&utm_medium=referral&utm_campaign=oss-launch&utm_content=readme-docs
 - https://discord.gg/Xb7p2ddC6E
 - support@apito.io
 
