@@ -59,8 +59,18 @@ engine_pid=$!
 nginx -g 'daemon off;' &
 nginx_pid=$!
 
+shutdown() {
+  kill -TERM "$nginx_pid" 2>/dev/null || true
+  kill -TERM "$engine_pid" 2>/dev/null || true
+  wait "$engine_pid" 2>/dev/null || true
+  wait "$nginx_pid" 2>/dev/null || true
+  exit 0
+}
+trap shutdown TERM INT
+
 while kill -0 "$engine_pid" 2>/dev/null && kill -0 "$nginx_pid" 2>/dev/null; do
-  sleep 1
+  sleep 1 &
+  wait $! 2>/dev/null || true
 done
 
 if ! kill -0 "$engine_pid" 2>/dev/null; then
