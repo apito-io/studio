@@ -1,7 +1,7 @@
 #!/bin/sh
 # Download tagged public engine binaries and a tagged public console build.
 # Inputs are GitHub release assets on apito-io/engine and apito-io/console.
-# This script does not read GitLab Udbhabon studio inputs.
+# This script does not read private studio inputs.
 set -eu
 
 ENGINE_REF="${ENGINE_REF:?set ENGINE_REF to a public engine tag}"

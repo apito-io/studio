@@ -1,5 +1,13 @@
 FROM alpine:3.20
 
+ARG ENGINE_REF=unknown
+ARG CONSOLE_REF=unknown
+ARG STUDIO_REVISION=unknown
+LABEL org.opencontainers.image.revision="${STUDIO_REVISION}" \
+      org.opencontainers.image.source="https://github.com/apito-io/studio" \
+      io.apito.engine.ref="${ENGINE_REF}" \
+      io.apito.console.ref="${CONSOLE_REF}"
+
 RUN apk add --no-cache nginx ca-certificates wget openssl
 
 WORKDIR /opt/apito

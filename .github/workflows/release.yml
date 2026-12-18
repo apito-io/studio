@@ -28,6 +28,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Reject client names and tracked notes
+        run: |
+          if git ls-files .memory .knowledge | grep -q .; then
+            echo "tracked private notes"
+            exit 1
+          fi
+          if git grep -I -i -n -E 'rosna|protiva|udbhabon|kisti|suchok|prottoy' -- ':(exclude).github'; then
+            echo "client name in tree"
+            exit 1
+          fi
+
       - name: Record the finished build
         id: refs
         env:
@@ -124,9 +135,14 @@ jobs:
         if: steps.refs.outputs.ready == 'true'
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          ENGINE_REF: ${{ steps.refs.outputs.engine_ref }}
+          CONSOLE_REF: ${{ steps.refs.outputs.console_ref }}
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker buildx build --platform linux/amd64,linux/arm64 \
+            --build-arg ENGINE_REF="${ENGINE_REF}" \
+            --build-arg CONSOLE_REF="${CONSOLE_REF}" \
+            --build-arg STUDIO_REVISION="${GITHUB_SHA}" \
             -t "ghcr.io/apito-io/studio:v${VERSION}" \
             -t ghcr.io/apito-io/studio:latest \
             --push .
