@@ -1,3 +1,10 @@
+## v0.1.60
+
+- Studio image: ghcr.io/apito-io/studio:v0.1.60
+- Engine tag: v1.9.35
+- Console tag: v0.4.0
+- What changed: baked public engine v1.9.35 and public console v0.4.0 after both release builds finished.
+
 ## v0.1.59
 
 - Studio image: ghcr.io/apito-io/studio:v0.1.59
